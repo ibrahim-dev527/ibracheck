@@ -1,21 +1,46 @@
 {
+  "id": "/",
   "name": "IbraCheck",
   "short_name": "IbraCheck",
   "description": "Free quizzes for every ATU student. Powered by Ibratechh.",
-  "start_url": "/",
+  "start_url": "/index.html",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#02050d",
   "theme_color": "#02050d",
+  "categories": [
+    "education"
+  ],
+  "lang": "en-GH",
   "icons": [
     {
       "src": "images/logo-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "images/logo-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Take a quiz",
+      "url": "/index.html#quiz-section"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact.html"
     }
   ]
 }
