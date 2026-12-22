@@ -2751,6 +2751,149 @@ button.act {
     object-position: center 6%;
   }
 }
+/* ---------- explanations and result message ---------- */
+.explain {
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(43, 123, 255, 0.1);
+  line-height: 1.55;
+}
+.explain.good {
+  border-color: rgba(43, 212, 123, 0.6);
+  background: rgba(43, 212, 123, 0.1);
+}
+.explain.bad {
+  border-color: rgba(255, 100, 110, 0.55);
+  background: rgba(255, 80, 90, 0.09);
+}
+.explain p {
+  margin: 6px 0 0;
+  color: #d6e2ff;
+}
+.result-message {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.result-message .twi {
+  font:
+    800 1.5rem Sora,
+    sans-serif;
+  color: #ffb347;
+}
+/* ---------- admin: course picker ---------- */
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  max-height: 460px;
+  overflow: auto;
+  padding: 4px;
+}
+.course {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2px 10px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(8, 20, 48, 0.7);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.course:hover {
+  border-color: #4da3ff;
+}
+.course.on {
+  border-color: #4da3ff;
+  box-shadow: 0 0 0 2px rgba(77, 163, 255, 0.35);
+}
+.course .cc {
+  font-weight: 800;
+  color: #6fb0ff;
+}
+.course .cn {
+  grid-column: 1/-1;
+  grid-row: 2;
+  font-weight: 600;
+}
+.course .cs {
+  justify-self: end;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.course .cb {
+  grid-column: 1/-1;
+  grid-row: 3;
+  height: 6px;
+  border-radius: 6px;
+  background: #0c1a3a;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.course .cb i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2b7bff, #27d3ff);
+}
+.course.full .cb i {
+  background: #2bd47b;
+}
+.course.zero .ct {
+  color: #ff8a94;
+}
+.course .ct {
+  grid-column: 1/-1;
+  grid-row: 4;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.qbar {
+  height: 10px;
+  border-radius: 10px;
+  background: #0c1a3a;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.qbar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2b7bff, #2bd47b);
+  transition: width 0.4s;
+}
+.chk {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.btable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+.btable td,
+.btable th {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+}
+.btable tr.bad td {
+  color: #ffb3bd;
+}
+.qexp {
+  margin: 6px 0 0;
+  color: #9db4e6;
+  font-size: 0.9rem;
+}
 
 </style></head>
 <body class="admin-gate">
@@ -2838,21 +2981,35 @@ button.act {
 
     <div id="paneQuestions" hidden>
       <div class="panel">
-        <h2>1. Choose the module</h2>
-        <div class="admin-pick"><select id="qFac" class="search"></select><select id="qLevel" class="search"></select></div>
-        <input id="qSearch" class="search" type="search" placeholder="🔍 Search the module by name or code">
-        <select id="qModule" class="search" size="8"></select>
-        <div class="key-box" id="qKeyBox" hidden><span>Module key</span><code id="qKey"></code><button type="button" class="btn btn-secondary small" id="copyKey">Copy</button><span class="qcount" id="qCounts"></span></div>
+        <h2>1. Choose the course</h2>
+        <div class="admin-pick"><select id="qFac" class="search"></select><select id="qDept" class="search"></select><select id="qLevel" class="search"></select></div>
+        <input id="qSearch" class="search" type="search" placeholder="🔍 Search the course by name or code">
+        <label class="chk"><input type="checkbox" id="qOnlyLow"> Only show courses with fewer than 50 questions</label>
+        <p class="step-sub" id="qSummary"></p>
+        <div class="courses" id="qCourses"></div>
+      </div>
+      <div class="panel" id="qSelected" style="margin-top:20px" hidden>
+        <h2 id="qSelName"></h2>
+        <div class="qbar"><i id="qBar"></i></div>
+        <p class="step-sub"><span id="qCounts"></span> · <b id="qNeed"></b></p>
+        <div class="key-box"><span>Course key</span><code id="qKey"></code><button type="button" class="btn btn-secondary small" id="copyKey">Copy</button></div>
       </div>
       <div class="panel" style="margin-top:20px">
-        <h2>2. Paste your questions</h2>
-        <p class="step-sub">Paste from an AI. Accepted: <b>JSON</b>, or one question per line separated by <b>|</b> (pipe) in this order: question | option A | option B | option C | option D | correct letter. Pipes are used instead of commas because questions contain commas.</p>
-        <textarea id="qPaste" class="search" rows="9" placeholder="What is the accounting equation? | Assets = Liabilities + Equity | Assets = Income + Expenses | Profit = Revenue + Cost | Equity = Assets + Liabilities | A"></textarea>
-        <div class="admin-actions"><button type="button" class="btn btn-secondary" id="qPreview">Check questions</button><button type="button" class="btn btn-primary" id="qAdd" disabled>Add to module</button><button type="button" class="btn btn-secondary" id="qSql" disabled>Make SQL instead</button><button type="button" class="btn btn-secondary" id="qPrompt">Copy AI prompt</button></div>
+        <h2>2. Add questions to the selected course</h2>
+        <p class="step-sub">They are added <b>on top of</b> the questions already there. Format, one question per line separated by <b>|</b>: question | A | B | C | D | correct letter | short explanation. The explanation is optional but students love it. You can also paste JSON.</p>
+        <textarea id="qPaste" class="search" rows="9" placeholder="What is the accounting equation? | Assets = Liabilities + Equity | Assets = Income + Expenses | Profit = Revenue + Cost | Equity = Assets + Liabilities | A | Everything a business owns is financed by owners or lenders."></textarea>
+        <div class="admin-actions"><button type="button" class="btn btn-secondary" id="qPreview">Check questions</button><button type="button" class="btn btn-primary" id="qAdd" disabled>Add to course</button><button type="button" class="btn btn-secondary" id="qSql" disabled>Make SQL instead</button><button type="button" class="btn btn-secondary" id="qPrompt">Copy AI prompt</button></div>
         <div class="form-message" id="qMsg"></div>
         <textarea id="qSqlOut" class="search mono" rows="8" hidden readonly></textarea>
       </div>
-      <div class="panel" style="margin-top:20px"><h2>Questions added to this module</h2><div id="qList" class="qlist"><p class="step-sub">Choose a module above.</p></div></div>
+      <div class="panel" style="margin-top:20px">
+        <h2>3. Upload many courses at once</h2>
+        <p class="step-sub">Start each course with a line <code>## COURSECODE</code> (for example <code>## BAT107</code>), followed by its question lines. Paste it, or choose a .txt file. Every course is added on top of what it already has.</p>
+        <textarea id="bPaste" class="search mono" rows="7" placeholder="## BAT107&#10;Question | A | B | C | D | B | Because...&#10;## BAT108&#10;Question | A | B | C | D | C | Because..."></textarea>
+        <div class="admin-actions"><input type="file" id="bFile" accept=".txt,.csv,.json,text/plain"><button type="button" class="btn btn-secondary" id="bPreview">Check</button><button type="button" class="btn btn-primary" id="bAdd" disabled>Add all</button></div>
+        <div class="form-message" id="bMsg"></div><div id="bTable"></div>
+      </div>
+      <div class="panel" style="margin-top:20px"><h2>Questions added to the selected course</h2><div id="qList" class="qlist"><p class="step-sub">Choose a course above.</p></div></div>
     </div>
   </div>
 </div></section></main>
@@ -2951,6 +3108,7 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
     q: r.q,
     o: [r.opt_a, r.opt_b, r.opt_c, r.opt_d],
     a: 'ABCD'.indexOf(r.correct),
+    e: r.explanation || '',
   });
 
   async function liveProfile(user) {
@@ -3065,7 +3223,8 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
           'More than one student has that name. Please log in with your WhatsApp number instead.',
         );
       const r = await sb.auth.signInWithPassword({ email: row.email, password });
-      if (r.error) throw new Error('Wrong password. Please try again.');
+      if (r.error)
+        throw Object.assign(new Error('Wrong password. Please try again.'), { detail: r.error.message });
       IBRA.user = await liveProfile(r.data.user);
       const a = await sb.rpc('is_admin');
       IBRA.admin = a.data === true;
@@ -3167,6 +3326,7 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
       opt_c: x.o[2],
       opt_d: x.o[3],
       correct: 'ABCD'[x.a],
+      explanation: x.e || null,
     }));
     if (LIVE) {
       const { error } = await sb.from('questions').insert(rows);
@@ -3848,7 +4008,9 @@ fetch('data/catalog.json')
           openAdmin();
         } catch (x) {
           gateErr(
-            /reach|network|Supabase library/i.test(x.message) ? x.message : 'Those details are not correct.',
+            (/reach|network|Supabase library/i.test(x.message)
+              ? x.message
+              : 'Those details are not correct.') + (x.detail ? ' (' + x.detail + ')' : ''),
           );
         }
         btn.disabled = false;
@@ -4093,9 +4255,28 @@ fetch('data/catalog.json')
       }
 
       /* ---------------- questions ---------------- */
+      const CAP = 50;
       let mod = null,
         fac = null,
-        parsed = [];
+        parsed = [],
+        added = {},
+        bulk = [];
+      const nc = (s) =>
+        String(s)
+          .replace(/[^a-z0-9]/gi, '')
+          .toUpperCase();
+      const allMods = () =>
+        CAT.faculties.flatMap((f) =>
+          Object.entries(f.levels).flatMap(([lv, L]) => L.modules.map((m) => ({ m, f, lv }))),
+        );
+      async function loadAdded() {
+        try {
+          added = await IBRA.getCounts();
+        } catch (e) {
+          added = {};
+        }
+      }
+      const total = (m) => (m.q || 0) + (added[m.k] || 0);
       function initQuestions() {
         $('qFac').innerHTML = CAT.faculties
           .map((f) => `<option value="${f.id}">${esc(f.name)}</option>`)
@@ -4103,43 +4284,82 @@ fetch('data/catalog.json')
         $('qLevel').innerHTML = [100, 200, 300, 400]
           .map((l) => `<option value="${l}">Level ${l}</option>`)
           .join('');
-        $('qFac').onchange = $('qLevel').onchange = $('qSearch').oninput = drawModules;
-        drawModules();
+        $('qFac').onchange = $('qLevel').onchange = () => {
+          fillDepts();
+          drawModules();
+        };
+        $('qDept').onchange = $('qSearch').oninput = drawModules;
+        $('qOnlyLow').onchange = drawModules;
+        fillDepts();
+        loadAdded().then(drawModules);
+      }
+      function fillDepts() {
+        const f = CAT.faculties.find((x) => x.id === $('qFac').value),
+          lv = $('qLevel').value,
+          L = f.levels[lv];
+        const ds = [...new Set((L ? L.modules : []).flatMap((m) => m.d || []))].sort();
+        $('qDept').innerHTML =
+          '<option value="">All departments</option>' + ds.map((d) => `<option>${esc(d)}</option>`).join('');
+        $('qDept').disabled = !ds.length;
+        if (!ds.length)
+          $('qDept').innerHTML = '<option value="">First year courses (all departments)</option>';
       }
       function drawModules() {
         fac = CAT.faculties.find((f) => f.id === $('qFac').value);
-        const L = fac.levels[$('qLevel').value];
-        const term = $('qSearch').value.toLowerCase();
+        const L = fac.levels[$('qLevel').value],
+          term = $('qSearch').value.toLowerCase(),
+          dept = $('qDept').value,
+          low = $('qOnlyLow').checked;
         const list = (L ? L.modules : []).filter(
-          (m) => !term || (m.n + ' ' + m.c.join(' ')).toLowerCase().includes(term),
+          (m) =>
+            (!dept || (m.d || []).includes(dept)) &&
+            (!term || (m.n + ' ' + m.c.join(' ')).toLowerCase().includes(term)) &&
+            (!low || total(m) < CAP),
         );
-        $('qModule').innerHTML = list
-          .map((m) => `<option value="${esc(m.k)}">${esc(m.c[0])} · ${esc(m.n)} (Semester ${m.s})</option>`)
-          .join('');
-        $('qModule').onchange = () => {
-          mod = L.modules.find((m) => m.k === $('qModule').value);
+        $('qSummary').textContent =
+          `${list.length} courses shown · ${list.filter((m) => total(m) >= CAP).length} complete (${CAP}) · ${list.filter((m) => total(m) === 0).length} empty`;
+        $('qCourses').innerHTML =
+          list
+            .map((m) => {
+              const t = total(m),
+                p = Math.min(100, (t / CAP) * 100);
+              return `<button type="button" class="course ${mod && mod.k === m.k ? 'on' : ''} ${t >= CAP ? 'full' : t === 0 ? 'zero' : ''}" data-k="${esc(m.k)}"><span class="cc">${esc(m.c[0])}</span><span class="cn">${esc(m.n)}</span><span class="cs">Sem ${m.s}</span><span class="cb"><i style="width:${p}%"></i></span><span class="ct">${t} / ${CAP}</span></button>`;
+            })
+            .join('') || '<p class="step-sub">No courses match.</p>';
+        $('qCourses').onclick = (e) => {
+          const b = e.target.closest('[data-k]');
+          if (!b) return;
+          mod = L.modules.find((m) => m.k === b.dataset.k);
           pickModule();
+          drawModules();
         };
       }
       async function pickModule() {
         if (!mod) return;
-        $('qKeyBox').hidden = false;
+        $('qSelected').hidden = false;
+        $('qSelName').textContent = `${mod.c[0]} · ${mod.n}`;
         $('qKey').textContent = mod.k;
         await drawAdded();
         $('qAdd').disabled = !parsed.length;
         $('qSql').disabled = !parsed.length;
+        $('qSelected').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
       async function drawAdded() {
         const rows = await IBRA.listAddedQuestions(mod.k);
-        $('qCounts').textContent = `${mod.q} built in + ${rows.length} added`;
+        added[mod.k] = rows.length;
+        const t = total(mod);
+        $('qCounts').textContent = `${mod.q} built in + ${rows.length} added = ${t} of ${CAP}`;
+        $('qBar').style.width = Math.min(100, (t / CAP) * 100) + '%';
+        $('qNeed').textContent =
+          t >= CAP ? '✅ This course is full.' : `Add ${CAP - t} more to reach ${CAP}.`;
         $('qList').innerHTML = rows.length
           ? rows
               .map(
                 (r, i) =>
-                  `<div class="qitem"><div><b>${i + 1}.</b> ${esc(r.q)}<ol type="A">${r.o.map((o, j) => `<li class="${j === r.a ? 'ok' : ''}">${esc(o)}</li>`).join('')}</ol></div><button type="button" class="btn btn-secondary small" data-del="${r.id}">Delete</button></div>`,
+                  `<div class="qitem"><div><b>${i + 1}.</b> ${esc(r.q)}<ol type="A">${r.o.map((o, j) => `<li class="${j === r.a ? 'ok' : ''}">${esc(o)}</li>`).join('')}</ol>${r.e ? `<p class="qexp">💡 ${esc(r.e)}</p>` : ''}</div><button type="button" class="btn btn-secondary small" data-del="${r.id}">Delete</button></div>`,
               )
               .join('')
-          : '<p class="step-sub">No questions added to this module yet. Built in questions are not listed here.</p>';
+          : '<p class="step-sub">Nothing added to this course yet.</p>';
       }
       $('qList').addEventListener('click', async (e) => {
         const b = e.target.closest('[data-del]');
@@ -4147,6 +4367,7 @@ fetch('data/catalog.json')
         try {
           await IBRA.deleteQuestion(isNaN(b.dataset.del) ? b.dataset.del : +b.dataset.del);
           await drawAdded();
+          drawModules();
         } catch (x) {
           msg(x.message, false);
         }
@@ -4160,8 +4381,8 @@ fetch('data/catalog.json')
           prompt('Module key:', mod.k);
         }
       };
-      const msg = (t, ok) => {
-        const m = $('qMsg');
+      const msg = (t, ok, id) => {
+        const m = $(id || 'qMsg');
         m.textContent = t;
         m.className = 'form-message ' + (ok ? 'success' : 'error');
         m.style.display = 'block';
@@ -4172,15 +4393,16 @@ fetch('data/catalog.json')
         const s = String(ans).trim();
         if (/^[A-Da-d]$/.test(s)) return 'abcd'.indexOf(s.toLowerCase());
         if (/^[0-3]$/.test(s)) return +s;
-        const i = opts.findIndex((o) => o.trim().toLowerCase() === s.toLowerCase());
-        return i;
+        return opts.findIndex((o) => o.trim().toLowerCase() === s.toLowerCase());
       }
+      // Accepts JSON, or one question per line: question | A | B | C | D | correct letter | optional short explanation
       function parse(text) {
         const out = [],
           errs = [];
         text = text.trim();
         if (!text) return { out, errs: ['Nothing to check. Paste your questions first.'] };
-        const push = (q, opts, ans, label) => {
+        const seen = new Set();
+        const push = (q, opts, ans, e, label) => {
           q = String(q || '').trim();
           opts = (opts || []).map((o) => String(o).trim());
           if (!q) return errs.push(label + ': missing question');
@@ -4190,9 +4412,17 @@ fetch('data/catalog.json')
             return errs.push(label + ': two options are the same');
           const a = resolveAnswer(ans, opts);
           if (a < 0) return errs.push(label + ': correct answer not recognised (' + ans + ')');
-          // mix the answer position
+          if (seen.has(q.toLowerCase())) return errs.push(label + ': repeated question skipped');
+          seen.add(q.toLowerCase());
           const order = shuffle([0, 1, 2, 3]);
-          out.push({ q, o: order.map((i) => opts[i]), a: order.indexOf(a) });
+          out.push({
+            q,
+            o: order.map((i) => opts[i]),
+            a: order.indexOf(a),
+            e: String(e || '')
+              .trim()
+              .slice(0, 400),
+          });
         };
         if (/^[\[{]/.test(text)) {
           try {
@@ -4203,6 +4433,7 @@ fetch('data/catalog.json')
                 x.q || x.question,
                 x.o || x.options || x.choices,
                 x.a ?? x.answer ?? x.correct,
+                x.e || x.explanation,
                 'Item ' + (i + 1),
               ),
             );
@@ -4217,36 +4448,49 @@ fetch('data/catalog.json')
               .replace(/^\s*\d+[.)]\s*/, '')
               .split('|')
               .map((x) => x.trim());
-            if (p.length !== 6)
-              return errs.push(`Line ${i + 1}: expected 6 parts separated by | (found ${p.length})`);
-            push(p[0], p.slice(1, 5), p[5], 'Line ' + (i + 1));
+            if (p.length !== 6 && p.length !== 7)
+              return errs.push(`Line ${i + 1}: expected 6 or 7 parts separated by | (found ${p.length})`);
+            push(p[0], p.slice(1, 5), p[5], p[6], 'Line ' + (i + 1));
           });
         }
         return { out, errs };
       }
-      $('qPreview').onclick = () => {
-        if (!mod) return msg('Choose a module first (step 1).', false);
+      $('qPreview').onclick = async () => {
+        if (!mod) return msg('Choose a course first (step 1).', false);
         const r = parse($('qPaste').value);
         parsed = r.out;
         $('qSqlOut').hidden = true;
+        const have = new Set((await IBRA.listAddedQuestions(mod.k)).map((x) => x.q.toLowerCase()));
+        const dup = parsed.filter((x) => have.has(x.q.toLowerCase())).length;
+        if (dup) parsed = parsed.filter((x) => !have.has(x.q.toLowerCase()));
+        const t = total(mod) + parsed.length;
         msg(
-          `${r.out.length} question${r.out.length === 1 ? '' : 's'} ready.` +
+          `${parsed.length} question${parsed.length === 1 ? '' : 's'} ready` +
+            (dup ? ` (${dup} already in this course, skipped)` : '') +
+            `. The course would have ${t} of ${CAP}.` +
+            (t > CAP
+              ? ' That is over ' + CAP + ', which is fine, students still get 10, 20 or 30 at random.'
+              : '') +
             (r.errs.length ? ' Problems: ' + r.errs.slice(0, 6).join('; ') : ''),
-          r.out.length > 0 && !r.errs.length,
+          parsed.length > 0 && !r.errs.length,
         );
-        $('qAdd').disabled = !r.out.length;
-        $('qSql').disabled = !r.out.length;
+        $('qAdd').disabled = !parsed.length;
+        $('qSql').disabled = !parsed.length;
       };
       $('qAdd').onclick = async () => {
         if (!mod || !parsed.length) return;
         $('qAdd').disabled = true;
         try {
           const n = await IBRA.addQuestions(mod.k, parsed);
-          msg(`✅ Added ${n} questions to "${mod.n}". Students see them straight away.`, true);
+          msg(
+            `✅ Added ${n} questions to "${mod.n}". They are added on top of the ones already there, and students see them straight away.`,
+            true,
+          );
           $('qPaste').value = '';
           parsed = [];
           $('qSql').disabled = true;
           await drawAdded();
+          drawModules();
         } catch (e) {
           msg(e.message, false);
           $('qAdd').disabled = false;
@@ -4256,24 +4500,111 @@ fetch('data/catalog.json')
       $('qSql').onclick = () => {
         const rows = parsed.map(
           (x) =>
-            `(${sq(mod.k)}, ${sq(x.q)}, ${sq(x.o[0])}, ${sq(x.o[1])}, ${sq(x.o[2])}, ${sq(x.o[3])}, '${'ABCD'[x.a]}')`,
+            `(${sq(mod.k)}, ${sq(x.q)}, ${sq(x.o[0])}, ${sq(x.o[1])}, ${sq(x.o[2])}, ${sq(x.o[3])}, '${'ABCD'[x.a]}', ${x.e ? sq(x.e) : 'null'})`,
         );
         const o = $('qSqlOut');
         o.value =
-          'insert into public.questions (module_key, q, opt_a, opt_b, opt_c, opt_d, correct) values\n' +
+          'insert into public.questions (module_key, q, opt_a, opt_b, opt_c, opt_d, correct, explanation) values\n' +
           rows.join(',\n') +
           ';';
         o.hidden = false;
         o.select();
         msg('SQL ready below. Copy it into the Supabase SQL Editor and run it.', true);
       };
+      const PROMPT = `You are setting exam questions for an ATU (Accra Technical University, Ghana) course. I will give you the course code, name and outline. Write exactly 50 multiple choice questions: about 60 percent theory and 40 percent calculations (only if the course really has calculations, otherwise all theory). Make them exam standard, mixed difficulty, one clearly correct answer, four distinct options.
+Output ONLY plain lines, one question per line, in exactly this format:
+Question text | Option A | Option B | Option C | Option D | Correct letter | One short sentence explaining why the answer is right
+Rules: no numbering, no headings, no blank lines, never use the | character inside a question, option or explanation, put the correct answer in a different letter position across questions, and check every calculation twice.`;
       $('qPrompt').onclick = async () => {
-        const t = `Extract every multiple choice question from the text I paste after this message. Output ONLY plain lines, one question per line, in exactly this format:\nQuestion text | Option A | Option B | Option C | Option D | Correct letter\nRules: exactly 4 options per question; the last part is only the letter A, B, C or D; do not number the lines; do not use the pipe character inside a question or option; spread the correct letters evenly across A, B, C and D; do not add any other text.`;
         try {
-          await navigator.clipboard.writeText(t);
-          msg('AI prompt copied. Paste it into your AI, then paste your PDF text after it.', true);
+          await navigator.clipboard.writeText(PROMPT);
+          msg('AI prompt copied. Paste it into your AI, then add the course code, name and outline.', true);
         } catch (e) {
-          prompt('Copy this prompt:', t);
+          prompt('Copy this prompt:', PROMPT);
+        }
+      };
+
+      /* ---- bulk upload: many courses in one go ---- */
+      // Format: a line starting with ## and the course code (optionally | course name), then that course's question lines.
+      function bulkParse(text) {
+        const blocks = [];
+        let cur = null;
+        text.split(/\r?\n/).forEach((l) => {
+          const h = l.match(/^\s*##\s*(.+)$/);
+          if (h) {
+            cur = { head: h[1].trim(), lines: [] };
+            blocks.push(cur);
+          } else if (cur && l.trim()) cur.lines.push(l);
+        });
+        const mods = allMods();
+        return blocks.map((b) => {
+          const [code, nm] = b.head.split('|').map((x) => x.trim());
+          let hits = mods.filter((x) => x.m.c.some((c) => nc(c) === nc(code)));
+          if (hits.length > 1 && nm)
+            hits = hits.filter((x) => x.m.n.toLowerCase().includes(nm.toLowerCase()));
+          const uniq = [...new Map(hits.map((x) => [x.m.k, x])).values()];
+          const r = parse(b.lines.join('\n'));
+          const res = { head: b.head, out: r.out, errs: r.errs };
+          if (uniq.length === 0) res.err = 'course code not found';
+          else if (uniq.length > 1)
+            res.err = `matches ${uniq.length} courses, write "## ${code} | course name"`;
+          else res.hit = uniq[0];
+          return res;
+        });
+      }
+      $('bPreview').onclick = () => {
+        bulk = bulkParse($('bPaste').value);
+        if (!bulk.length) {
+          $('bTable').innerHTML = '';
+          return msg('No courses found. Start each course with a line like: ## BAT107', false, 'bMsg');
+        }
+        $('bTable').innerHTML =
+          '<table class="btable"><tr><th>Course</th><th>New</th><th>Now</th><th>After</th><th></th></tr>' +
+          bulk
+            .map((b) => {
+              const now = b.hit ? total(b.hit.m) : 0;
+              return `<tr class="${b.err ? 'bad' : ''}"><td>${esc(b.hit ? b.hit.m.c[0] + ' · ' + b.hit.m.n : b.head)}</td><td>${b.out.length}</td><td>${b.hit ? now : '-'}</td><td>${b.hit ? now + b.out.length : '-'}</td><td>${b.err ? '⚠️ ' + esc(b.err) : b.errs.length ? '⚠️ ' + esc(b.errs.slice(0, 2).join('; ')) : '✓'}</td></tr>`;
+            })
+            .join('') +
+          '</table>';
+        const ok = bulk.filter((b) => b.hit && b.out.length);
+        msg(
+          `${ok.length} course${ok.length === 1 ? '' : 's'} ready, ${ok.reduce((n, b) => n + b.out.length, 0)} questions in total.`,
+          ok.length > 0,
+          'bMsg',
+        );
+        $('bAdd').disabled = !ok.length;
+      };
+      $('bFile').onchange = async (e) => {
+        const f = e.target.files[0];
+        if (f) {
+          $('bPaste').value = await f.text();
+          $('bPreview').click();
+        }
+      };
+      $('bAdd').onclick = async () => {
+        $('bAdd').disabled = true;
+        let n = 0,
+          c = 0;
+        try {
+          for (const b of bulk.filter((x) => x.hit && x.out.length)) {
+            const have = new Set((await IBRA.listAddedQuestions(b.hit.m.k)).map((x) => x.q.toLowerCase()));
+            const items = b.out.filter((x) => !have.has(x.q.toLowerCase()));
+            if (items.length) {
+              n += await IBRA.addQuestions(b.hit.m.k, items);
+              c++;
+            }
+          }
+          msg(`✅ Added ${n} questions across ${c} courses, on top of what was already there.`, true, 'bMsg');
+          $('bPaste').value = '';
+          $('bTable').innerHTML = '';
+          bulk = [];
+          await loadAdded();
+          drawModules();
+          if (mod) drawAdded();
+        } catch (e) {
+          msg(e.message, false, 'bMsg');
+          $('bAdd').disabled = false;
         }
       };
     })();

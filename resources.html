@@ -2751,6 +2751,149 @@ button.act {
     object-position: center 6%;
   }
 }
+/* ---------- explanations and result message ---------- */
+.explain {
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(43, 123, 255, 0.1);
+  line-height: 1.55;
+}
+.explain.good {
+  border-color: rgba(43, 212, 123, 0.6);
+  background: rgba(43, 212, 123, 0.1);
+}
+.explain.bad {
+  border-color: rgba(255, 100, 110, 0.55);
+  background: rgba(255, 80, 90, 0.09);
+}
+.explain p {
+  margin: 6px 0 0;
+  color: #d6e2ff;
+}
+.result-message {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.result-message .twi {
+  font:
+    800 1.5rem Sora,
+    sans-serif;
+  color: #ffb347;
+}
+/* ---------- admin: course picker ---------- */
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  max-height: 460px;
+  overflow: auto;
+  padding: 4px;
+}
+.course {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2px 10px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(8, 20, 48, 0.7);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.course:hover {
+  border-color: #4da3ff;
+}
+.course.on {
+  border-color: #4da3ff;
+  box-shadow: 0 0 0 2px rgba(77, 163, 255, 0.35);
+}
+.course .cc {
+  font-weight: 800;
+  color: #6fb0ff;
+}
+.course .cn {
+  grid-column: 1/-1;
+  grid-row: 2;
+  font-weight: 600;
+}
+.course .cs {
+  justify-self: end;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.course .cb {
+  grid-column: 1/-1;
+  grid-row: 3;
+  height: 6px;
+  border-radius: 6px;
+  background: #0c1a3a;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.course .cb i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2b7bff, #27d3ff);
+}
+.course.full .cb i {
+  background: #2bd47b;
+}
+.course.zero .ct {
+  color: #ff8a94;
+}
+.course .ct {
+  grid-column: 1/-1;
+  grid-row: 4;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.qbar {
+  height: 10px;
+  border-radius: 10px;
+  background: #0c1a3a;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.qbar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2b7bff, #2bd47b);
+  transition: width 0.4s;
+}
+.chk {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.btable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+.btable td,
+.btable th {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+}
+.btable tr.bad td {
+  color: #ffb3bd;
+}
+.qexp {
+  margin: 6px 0 0;
+  color: #9db4e6;
+  font-size: 0.9rem;
+}
 
 </style></head>
 <body>
@@ -2885,6 +3028,7 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
     q: r.q,
     o: [r.opt_a, r.opt_b, r.opt_c, r.opt_d],
     a: 'ABCD'.indexOf(r.correct),
+    e: r.explanation || '',
   });
 
   async function liveProfile(user) {
@@ -2999,7 +3143,8 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
           'More than one student has that name. Please log in with your WhatsApp number instead.',
         );
       const r = await sb.auth.signInWithPassword({ email: row.email, password });
-      if (r.error) throw new Error('Wrong password. Please try again.');
+      if (r.error)
+        throw Object.assign(new Error('Wrong password. Please try again.'), { detail: r.error.message });
       IBRA.user = await liveProfile(r.data.user);
       const a = await sb.rpc('is_admin');
       IBRA.admin = a.data === true;
@@ -3101,6 +3246,7 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
       opt_c: x.o[2],
       opt_d: x.o[3],
       correct: 'ABCD'[x.a],
+      explanation: x.e || null,
     }));
     if (LIVE) {
       const { error } = await sb.from('questions').insert(rows);
