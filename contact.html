@@ -2895,6 +2895,412 @@ button.act {
   font-size: 0.9rem;
 }
 
+/* ---------- admin analytics ---------- */
+.an-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.an-ctl {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.an-ctl select {
+  background: var(--panel-solid);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: inherit;
+}
+.an-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.an-card {
+  background: rgba(43, 123, 255, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.an-card b {
+  font-family: var(--font-h);
+  font-size: 1.9rem;
+  line-height: 1.1;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.an-card span {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.an-card small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.an-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 10px 0 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.an-legend i,
+.an-bars i {
+  display: inline-block;
+  border-radius: 4px 4px 0 0;
+}
+.an-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.lv {
+  background: var(--blue-hi);
+}
+.lq {
+  background: var(--ok);
+}
+.ls {
+  background: #ffb347;
+}
+.an-chart {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.an-cols {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(14px, 1fr));
+  gap: 4px;
+  height: 230px;
+  min-width: 520px;
+  align-items: end;
+}
+.an-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+.an-bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+}
+.an-bars i {
+  flex: 1;
+  min-height: 2px;
+}
+.an-x {
+  height: 20px;
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: visible;
+}
+.an-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.an-row {
+  display: grid;
+  grid-template-columns: minmax(80px, 38%) 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 0.88rem;
+}
+.an-l {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.an-b {
+  height: 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.an-b i {
+  display: block;
+  height: 100%;
+  background: var(--grad);
+  border-radius: 9px;
+}
+.an-n {
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.an-scroll {
+  overflow-x: auto;
+}
+@media (max-width: 600px) {
+  .an-grid {
+    grid-template-columns: 1fr;
+  }
+  .an-card b {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- message from Ibrahim (before a quiz) ---------- */
+.intro-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  background: rgba(2, 8, 22, 0.8);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-y: auto;
+  animation: fadein 0.25s ease;
+}
+.intro-card {
+  position: relative;
+  max-width: 460px;
+  width: 100%;
+  margin: auto;
+  background: var(--panel-solid, #07122b);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 76px 26px 24px;
+  text-align: center;
+  box-shadow: var(--glow);
+  animation: popin 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.intro-me {
+  position: absolute;
+  top: -52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 4px solid var(--blue-hi);
+  box-shadow:
+    0 0 0 6px rgba(43, 123, 255, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.intro-card h3 {
+  margin: 12px 0 8px;
+  font-size: 1.5rem;
+}
+.intro-card p {
+  color: #cfdcf5;
+  line-height: 1.6;
+  margin: 0 0 12px;
+  font-size: 0.96rem;
+}
+.intro-sign {
+  font-weight: 600;
+  color: #fff !important;
+}
+.intro-sign small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.intro-card .btn {
+  width: 100%;
+  margin-top: 6px;
+}
+.intro-x {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  margin-top: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes popin {
+  from {
+    transform: translateY(24px) scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.count-btn.suggested {
+  border-color: #ffb347;
+  box-shadow:
+    0 0 0 3px rgba(255, 179, 71, 0.25),
+    var(--glow);
+  position: relative;
+}
+.count-btn em {
+  display: block;
+  font-style: normal;
+  font-size: 0.68rem;
+  color: #ffb347;
+  margin-top: 4px;
+}
+.share-row {
+  display: flex;
+  justify-content: center;
+  margin: 22px 0 4px;
+}
+
+/* ---------- welcome celebration ---------- */
+.party {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(2, 8, 22, 0.82);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow: hidden;
+  animation: fadein 0.3s ease;
+}
+.party-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pb {
+  position: absolute;
+  bottom: -120px;
+  width: var(--s);
+  height: calc(var(--s) * 1.25);
+  animation: floatup var(--t) ease-in var(--d) forwards;
+  will-change: transform;
+}
+.balloon {
+  border-radius: 50% 50% 48% 48%/58% 58% 42% 42%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.75),
+    var(--c) 45%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.2);
+}
+.balloon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: calc(var(--s) * 0.9);
+  background: rgba(255, 255, 255, 0.5);
+  transform: translateX(-50%);
+}
+.balloon::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 97%;
+  width: 10px;
+  height: 8px;
+  background: var(--c);
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.pb.photo {
+  height: var(--s);
+  border-radius: 50%;
+  border: 3px solid #fff;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.pb.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+@keyframes floatup {
+  0% {
+    transform: translate(0, 0) rotate(-4deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--x), -60vh) rotate(5deg);
+  }
+  100% {
+    transform: translate(calc(var(--x) * -1), -125vh) rotate(-4deg);
+    opacity: 1;
+  }
+}
+.party-card {
+  position: relative;
+  z-index: 2;
+  max-width: 430px;
+  width: 100%;
+  background: var(--panel-solid, #07122b);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 34px 26px 24px;
+  text-align: center;
+  box-shadow: var(--glow);
+  animation: popin 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.party-me {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 4px solid var(--blue-hi);
+  margin-bottom: 10px;
+}
+.party-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.7rem;
+}
+.party-card p {
+  color: #cfdcf5;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+.party-card .btn {
+  width: 100%;
+}
+.party-card small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb {
+    animation-duration: 0.01s;
+  }
+}
+
 </style></head>
 <body>
 <noscript><p style="padding:20px;background:#0a1a3a;color:#fff;text-align:center">IbraCheck needs JavaScript to run. Please turn it on in your browser.</p></noscript>
@@ -2905,8 +3311,8 @@ button.act {
     <div class="loader-sub">Test your knowledge · ATU</div>
     <div class="loader-card">
       <div class="loader-name">Ibrahim Mohammed Lotsu</div>
-      <div class="loader-role">SRC Finance Officer Aspirant 2027</div>
-      <div class="loader-support">💙 Kindly show your support</div>
+      <div class="loader-role">Public Relations Officer, Accounting and Finance Department</div>
+      <div class="loader-support">💙 Free for every ATU student</div>
     </div>
     <div class="loader-bar"><b></b></div>
   </div>
@@ -2948,10 +3354,9 @@ button.act {
 <div class="campaign-foot">
   <div class="foot-slides" aria-label="Photos of Ibrahim Mohammed Lotsu"><img class="on" src="images/ibrahim.jpeg" alt="Ibrahim Mohammed Lotsu"><img src="images/ibrahim-event.jpeg" alt="Ibrahim Mohammed Lotsu at an event" loading="lazy"></div>
   <div class="foot-text">
-    <span class="badge">🗳️ SRC 2027 Hopeful</span>
+    <span class="badge">📣 Department PRO</span>
     <h3>Ibrahim Mohammed Lotsu</h3>
-    <p class="foot-tag">SRC 2027 Hopeful · Building tools that help students succeed</p>
-    <div class="foot-hash">#AccountabilityForAll</div>
+    <p class="foot-tag">Public Relations Officer, Accounting and Finance Department · Building tools that help students succeed</p>
     <div class="foot-links">
       <a href="tel:+233544823484">📞 +233 54 482 3484</a>
       <a href="https://wa.me/233544823484" target="_blank" rel="noopener noreferrer">💬 WhatsApp me</a>
@@ -2963,7 +3368,7 @@ button.act {
   <div><h3 class="foot-brand"><img src="images/logo-96.png" alt="" width="34" height="34"> Ibra<span class="grad-text">Check</span></h3><p>Free quizzes for every Accra Technical University student, all faculties and levels.</p></div>
   <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="index.html#quiz-section">Take a Quiz</a></li><li><a href="about.html">About</a></li><li><a href="resources.html">Resources</a></li><li><a href="contact.html">Contact</a></li><li data-install><a href="#" class="js-install">📲 Install as app</a></li><li><a href="index.html?tour=1">🧭 Take the tour</a></li></ul></div>
   <div><h4>Contact</h4><p>📧 lotsuibrahim2@gmail.com</p><p>📞 +233 54 482 3484</p><p>📍 Accra, Ghana</p></div>
-</div><div class="footer-bottom">© 2026 <b>IbraCheck</b> · Powered by <a href="https://ibratechh.com" target="_blank" rel="noopener noreferrer"><b>Ibratechh</b></a> · Ibrahim Mohammed Lotsu · #AccountabilityForAll</div></footer>
+</div><div class="footer-bottom">© 2026 <b>IbraCheck</b> · Powered by <a href="https://ibratechh.com" target="_blank" rel="noopener noreferrer"><b>Ibratechh</b></a> · Ibrahim Mohammed Lotsu</div></footer>
 <div class="chatbot-container" id="chatbot"><div class="chatbot-header"><h4>🤖 IbraCheck Assistant</h4><button class="chatbot-close" id="chatbotClose" aria-label="Close chat">✕</button></div>
 <div class="chatbot-messages" id="chatbotMessages"></div>
 <div class="chatbot-input"><input type="text" id="chatbotInput" placeholder="Ask me anything…" aria-label="Chat message"><button id="chatbotSend">Send</button></div></div>
@@ -2978,7 +3383,7 @@ window.IBRA_CONFIG = {
 };
 
 /* ===== Site numbers ===== */
-window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
+window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1434, questions: 8904 };
 
 /* ===== Backend (Supabase) and helpers ===== */
 /* IbraCheck backend adapter: Supabase when configured, otherwise a browser only DEMO mode. */
@@ -3437,6 +3842,167 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
     );
   };
 
+  /* ---------- analytics: anonymous visits and finished quizzes ---------- */
+  const pageName = () =>
+    (location.pathname.split('/').pop() || 'index.html').replace(/[^a-z0-9._]/gi, '').slice(0, 60) ||
+    'index.html';
+  const visitorId = () => {
+    let v = LS.get('ibra_vid', '');
+    if (!v) {
+      v = uuid();
+      LS.set('ibra_vid', v);
+    }
+    return String(v).slice(0, 64);
+  };
+  IBRA.track = async function (kind, extra) {
+    try {
+      await IBRA.ready;
+      if (LIVE && IBRA.admin) return; // the admin's own visits are not counted
+      if (kind === 'visit') {
+        const k = 'ibra_seen_' + pageName();
+        try {
+          if (sessionStorage.getItem(k)) return;
+          sessionStorage.setItem(k, '1');
+        } catch (e) {}
+      }
+      let ref = '';
+      try {
+        const h = new URL(document.referrer).host;
+        if (h && h !== location.host) ref = h.slice(0, 120);
+      } catch (e) {}
+      const row = Object.assign(
+        {
+          kind,
+          visitor: visitorId(),
+          user_id: IBRA.user ? IBRA.user.id : null,
+          page: pageName(),
+          device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop',
+          referrer: ref,
+        },
+        extra || {},
+      );
+      if (LIVE) {
+        if (sb) await sb.from('site_events').insert(row);
+        return;
+      }
+      const all = LS.get('ibra_demo_events', []);
+      row.created_at = new Date().toISOString();
+      all.push(row);
+      LS.set('ibra_demo_events', all.slice(-3000));
+    } catch (e) {
+      /* analytics must never break the site */
+    }
+  };
+  IBRA.getAnalytics = async function (days) {
+    await IBRA.ready;
+    if (LIVE) {
+      const { data, error } = await sb.rpc('analytics_report', { days });
+      if (error) throw new Error(error.message);
+      return data;
+    }
+    const ev = LS.get('ibra_demo_events', []),
+      users = LS.get('ibra_demo_users', []);
+    const day = (d) => new Date(d).toISOString().slice(0, 10),
+      today = day(Date.now());
+    const within = (e, n) => (Date.now() - new Date(e.created_at)) / 864e5 < n;
+    const uniq = (a) => new Set(a.map((e) => e.visitor)).size;
+    const V = ev.filter((e) => e.kind === 'visit'),
+      Q = ev.filter((e) => e.kind === 'quiz');
+    const avg = (a) => (a.length ? Math.round(a.reduce((n, e) => n + e.pct, 0) / a.length) : 0);
+    const n = Math.max(7, Math.min(days || 30, 365)),
+      daily = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const d = day(Date.now() - i * 864e5);
+      daily.push({
+        d,
+        visitors: uniq(V.filter((e) => day(e.created_at) === d)),
+        views: V.filter((e) => day(e.created_at) === d).length,
+        quizzes: Q.filter((e) => day(e.created_at) === d).length,
+        signups: users.filter((u) => u.created_at && day(u.created_at) === d).length,
+      });
+    }
+    const monthly = [];
+    for (let i = 11; i >= 0; i--) {
+      const dt = new Date();
+      dt.setUTCDate(1);
+      dt.setUTCMonth(dt.getUTCMonth() - i);
+      const m = dt.toISOString().slice(0, 7);
+      monthly.push({
+        m,
+        visitors: uniq(V.filter((e) => e.created_at.slice(0, 7) === m)),
+        views: V.filter((e) => e.created_at.slice(0, 7) === m).length,
+        quizzes: Q.filter((e) => e.created_at.slice(0, 7) === m).length,
+        signups: users.filter((u) => u.created_at && u.created_at.slice(0, 7) === m).length,
+      });
+    }
+    const group = (a, f) => {
+      const m = {};
+      a.forEach((e) => {
+        const k = f(e);
+        (m[k] = m[k] || []).push(e);
+      });
+      return Object.entries(m);
+    };
+    return {
+      days: n,
+      totals: {
+        visitors_today: uniq(V.filter((e) => day(e.created_at) === today)),
+        visitors_7d: uniq(V.filter((e) => within(e, 7))),
+        visitors_30d: uniq(V.filter((e) => within(e, 30))),
+        visitors_all: uniq(V),
+        views_today: V.filter((e) => day(e.created_at) === today).length,
+        views_7d: V.filter((e) => within(e, 7)).length,
+        views_30d: V.filter((e) => within(e, 30)).length,
+        views_all: V.length,
+        quizzes_today: Q.filter((e) => day(e.created_at) === today).length,
+        quizzes_7d: Q.filter((e) => within(e, 7)).length,
+        quizzes_30d: Q.filter((e) => within(e, 30)).length,
+        quizzes_all: Q.length,
+        avg_pct_30d: avg(Q.filter((e) => within(e, 30))),
+        avg_pct_all: avg(Q),
+        students_all: users.length,
+        students_today: users.filter((u) => u.created_at && day(u.created_at) === today).length,
+        students_7d: users.filter((u) => u.created_at && within(u, 7)).length,
+        students_30d: users.filter((u) => u.created_at && within(u, 30)).length,
+      },
+      daily,
+      monthly,
+      courses: group(
+        Q.filter((e) => e.module_key),
+        (e) => e.module_key,
+      )
+        .map(([k, a]) => ({ name: a[0].module_name, attempts: a.length, avg: avg(a) }))
+        .sort((x, y) => y.attempts - x.attempts)
+        .slice(0, 10),
+      pages: group(
+        V.filter((e) => within(e, 30)),
+        (e) => e.page,
+      )
+        .map(([k, a]) => ({ page: k, views: a.length }))
+        .sort((x, y) => y.views - x.views)
+        .slice(0, 8),
+      devices: group(
+        V.filter((e) => within(e, 30)),
+        (e) => e.device || 'unknown',
+      ).map(([k, a]) => ({ device: k, visitors: uniq(a) })),
+      departments: group(users, (u) => u.department || 'Not given')
+        .map(([k, a]) => ({ department: k, students: a.length }))
+        .sort((x, y) => y.students - x.students)
+        .slice(0, 12),
+      recent: Q.slice(-15)
+        .reverse()
+        .map((e) => ({
+          at: e.created_at,
+          student: (users.find((u) => u.id === e.user_id) || {}).name || 'Guest',
+          course: e.module_name,
+          score: e.score,
+          total: e.total,
+          pct: e.pct,
+        })),
+    };
+  };
+  if (!/admin/i.test(location.pathname)) IBRA.track('visit');
+
   IBRA.renderNav = async function () {
     await IBRA.ready;
     const box = document.getElementById('navAuth'),
@@ -3851,6 +4417,47 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
   );
 })();
 
+/* ---------- welcome celebration (balloons and photos for 5 seconds) ---------- */
+(function () {
+  window.IBRA = window.IBRA || {};
+  IBRA.celebrate = function (nextUrl, name) {
+    const first =
+      String(name || '')
+        .trim()
+        .split(/\s+/)[0] || 'friend';
+    const wrap = document.createElement('div');
+    wrap.className = 'party';
+    const colors = ['#2b7bff', '#27d3ff', '#ff5d8f', '#ffb347', '#1fd18b', '#a66bff'];
+    let items = '';
+    for (let i = 0; i < 26; i++) {
+      const left = Math.random() * 94,
+        delay = Math.random() * 1.6,
+        dur = 3 + Math.random() * 1.8,
+        size = 42 + Math.random() * 30,
+        sway = (Math.random() - 0.5) * 90;
+      if (i % 4 === 3)
+        items += `<span class="pb photo" style="left:${left}%;--d:${delay}s;--t:${dur}s;--s:${size + 14}px;--x:${sway}px"><img src="images/ibrahim.jpeg" alt=""></span>`;
+      else
+        items += `<span class="pb balloon" style="left:${left}%;--d:${delay}s;--t:${dur}s;--s:${size}px;--x:${sway}px;--c:${colors[i % colors.length]}"></span>`;
+    }
+    wrap.innerHTML = `<div class="party-sky" aria-hidden="true">${items}</div>
+      <div class="party-card" role="dialog" aria-label="Welcome"><img class="party-me" src="images/ibrahim.jpeg" alt="Ibrahim Mohammed Lotsu"><h2>Congratulations, <span class="grad-text"></span>! 🎉</h2>
+      <p>Your IbraCheck account is ready. You can now practise quizzes for your courses, see where you stand, and walk into your exams with confidence.</p>
+      <button type="button" class="btn btn-primary">Start practising 🚀</button><small>With love from Ibrahim Mohammed Lotsu 💙</small></div>`;
+    wrap.querySelector('.grad-text').textContent = first;
+    document.body.appendChild(wrap);
+    document.body.style.overflow = 'hidden';
+    const go = () => {
+      location.href = nextUrl;
+    };
+    wrap.querySelector('button').onclick = go;
+    setTimeout(() => {
+      const sky = wrap.querySelector('.party-sky');
+      if (sky) sky.remove();
+    }, 6200);
+  };
+})();
+
 /* ===== Page: contact ===== */
 (function () {
   'use strict';
@@ -3937,12 +4544,12 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1428, questions: 7814 };
     [
       /\b(who|founder|ibrahim|lotsu|creator|built|made)/,
       () =>
-        'IbraCheck was built by Ibrahim Mohammed Lotsu, PRO of the Accounting and Finance Department at ATU, who hopes to run for SRC Finance Officer in 2027. 💙 Kindly show your support! See the About page.',
+        'IbraCheck was built by Ibrahim Mohammed Lotsu, Public Relations Officer of the Accounting and Finance Department at ATU, as a free project to help students study with confidence. See the About page for the story.',
     ],
     [
-      /\b(src|election|vote|finance officer|2027|campaign)/,
+      /\b(src|election|vote|campaign|politic)/,
       () =>
-        'Ibrahim Mohammed Lotsu is an SRC Finance Officer aspirant for 2027. Kindly show your support! You can share ideas via the Contact page.',
+        'IbraCheck is a student project to help ATU students revise and practise for free. It was built by Ibrahim Mohammed Lotsu, Public Relations Officer of the Accounting and Finance Department. You can share ideas via the Contact page.',
     ],
     [
       /\b(how|start|take|use|quiz|begin)/,
