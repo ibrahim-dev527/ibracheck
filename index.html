@@ -3338,8 +3338,8 @@ button.act {
     <div class="hero-stats reveal d3">
       <div><b data-stat="faculties" data-to="5">5</b><span>Faculties</span></div>
       <div><b data-stat="levels" data-to="4">4</b><span>Levels</span></div>
-      <div><b data-stat="modules" data-to="1434">1,434</b><span>Modules</span></div>
-      <div><b data-stat="questions" data-to="8904">8,904</b><span>Questions</span></div>
+      <div><b data-stat="modules" data-to="1440">1,440</b><span>Modules</span></div>
+      <div><b data-stat="questions" data-to="9204">9,204</b><span>Questions</span></div>
     </div>
     <a href="about.html" class="supporter-strip reveal d3"><img src="images/ibrahim.jpeg" alt="Ibrahim Mohammed Lotsu"><span><small>Built by</small><strong>Ibrahim Mohammed Lotsu · PRO, Accounting and Finance Department</strong></span></a>
   </div>
@@ -3421,7 +3421,7 @@ window.IBRA_CONFIG = {
 };
 
 /* ===== Site numbers ===== */
-window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1434, questions: 8904 };
+window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
 
 /* ===== Backend (Supabase) and helpers ===== */
 /* IbraCheck backend adapter: Supabase when configured, otherwise a browser only DEMO mode. */
@@ -5175,7 +5175,7 @@ fetch('data/catalog.json')
                 ? ['You passed, well done! ✅', 'Ayekoo, woayɛ adwuma! 👏']
                 : pct > 50
                   ? ['So close! A little more revision and you are through. 💪', 'Kakra bio ara, wobɛtumi!']
-                  : ['Not your best this time. Revise and try again. 📚', 'Ɛbefa, biom! 😅'];
+                  : ['Not your best this time. Revise and try again. 📚', 'Ɛbefa, try again! 😅'];
         m.innerHTML = '<span></span><strong class="twi"></strong>';
         m.firstChild.textContent = T[0];
         m.lastChild.textContent = T[1];
