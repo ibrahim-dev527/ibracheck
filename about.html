@@ -3398,11 +3398,20 @@ button.act {
   }
 }
 @media (max-width: 900px) {
-  .hero-video {
-    order: -1;
+  .vdesk {
+    display: none;
   }
   .vframe {
     width: min(78vw, 270px);
+  }
+}
+.vmob {
+  display: none;
+  margin-top: 30px;
+}
+@media (max-width: 900px) {
+  .vmob {
+    display: flex;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3464,8 +3473,8 @@ button.act {
 <section class="section"><div class="container"><div class="section-head reveal"><span class="badge">The Platform</span><h2>What <span class="grad-text">IbraCheck</span> offers</h2></div>
 <div class="grid c3 tilt-wrap">
 <div class="card3d reveal"><div class="ico">🏛️</div><h3><span data-stat="faculties" data-to="5">5</span> Faculties</h3><p>Business, Engineering, Applied Sciences, Applied Arts and Built Environment.</p></div>
-<div class="card3d reveal d1"><div class="ico">📘</div><h3><span data-stat="modules" data-to="1440">1,440</span> Modules</h3><p>Levels 100 to 400, searchable by name or code.</p></div>
-<div class="card3d reveal d2"><div class="ico">❓</div><h3><span data-stat="questions" data-to="9204">9,204</span> Questions</h3><p>And growing every week. Many are starter questions while real past questions are added.</p></div></div></div></section>
+<div class="card3d reveal d1"><div class="ico">📘</div><h3><span data-stat="modules" data-to="1452">1,452</span> Modules</h3><p>Levels 100 to 400, searchable by name or code.</p></div>
+<div class="card3d reveal d2"><div class="ico">❓</div><h3><span data-stat="questions" data-to="10254">10,254</span> Questions</h3><p>And growing every week. Many are starter questions while real past questions are added.</p></div></div></div></section>
 </main>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer"><button aria-label="Close">✕</button><img src="" alt=""></div>
 <footer class="footer">
@@ -3501,7 +3510,7 @@ window.IBRA_CONFIG = {
 };
 
 /* ===== Site numbers ===== */
-window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
+window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1452, questions: 10254 };
 
 /* ===== Backend (Supabase) and helpers ===== */
 /* IbraCheck backend adapter: Supabase when configured, otherwise a browser only DEMO mode. */
@@ -4293,9 +4302,9 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
   }
 
   /* ---------- Welcome video (YouTube, loads only when tapped) ---------- */
-  const vf = $('#vframe');
-  if (vf) {
-    const vp = $('#vplay');
+  document.querySelectorAll('.vframe').forEach((vf) => {
+    const vp = vf.querySelector('.vplay');
+    if (!vp) return;
     vp.addEventListener('click', () => {
       const id = vf.dataset.id;
       vf.innerHTML =
@@ -4305,7 +4314,7 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
         id +
         '" title="Welcome to IbraCheck" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     });
-  }
+  });
 
   /* ---------- Hero 3D rotating shape (pure canvas) ---------- */
   const hc = $('#heroCanvas');

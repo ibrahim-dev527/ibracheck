@@ -3399,11 +3399,20 @@ button.act {
   }
 }
 @media (max-width: 900px) {
-  .hero-video {
-    order: -1;
+  .vdesk {
+    display: none;
   }
   .vframe {
     width: min(78vw, 270px);
+  }
+}
+.vmob {
+  display: none;
+  margin-top: 30px;
+}
+@media (max-width: 900px) {
+  .vmob {
+    display: flex;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3446,15 +3455,16 @@ button.act {
     <h1 class="reveal d1">Test your knowledge.<br><span class="grad-text">Own your exams.</span></h1>
     <p class="lead reveal d2">Quizzes for every faculty and level at ATU. Create your free account, choose your module, pick how many questions, and see how ready you really are.</p>
     <div class="hero-actions reveal d3"><a href="#quiz-section" class="btn btn-primary" id="heroCta">🚀 Start a Quiz</a><a href="about.html" class="btn btn-secondary">Meet the Founder</a></div>
+    <div class="hero-video vmob reveal d3"><div class="vframe"  data-id="U4jGniP77Ik"><button type="button" class="vplay"  aria-label="Play the welcome video"><img src="https://i.ytimg.com/vi/U4jGniP77Ik/oardefault.jpg" onerror="this.onerror=function(){this.style.display='none'};this.src='https://i.ytimg.com/vi/U4jGniP77Ik/hqdefault.jpg'" alt="" loading="lazy"><span class="vbadge">Welcome to IbraCheck</span><span class="vbtn">&#9654;</span><span class="vhint">Tap to watch with sound</span></button></div></div>
     <div class="hero-stats reveal d3">
       <div><b data-stat="faculties" data-to="5">5</b><span>Faculties</span></div>
       <div><b data-stat="levels" data-to="4">4</b><span>Levels</span></div>
-      <div><b data-stat="modules" data-to="1440">1,440</b><span>Modules</span></div>
-      <div><b data-stat="questions" data-to="9204">9,204</b><span>Questions</span></div>
+      <div><b data-stat="modules" data-to="1452">1,452</b><span>Modules</span></div>
+      <div><b data-stat="questions" data-to="10254">10,254</b><span>Questions</span></div>
     </div>
     <a href="about.html" class="supporter-strip reveal d3"><img src="images/ibrahim.jpeg" alt="Ibrahim Mohammed Lotsu"><span><small>Built by</small><strong>Ibrahim Mohammed Lotsu · PRO, Accounting and Finance Department</strong></span></a>
   </div>
-  <div class="hero-video reveal d2"><div class="vframe" id="vframe" data-id="U4jGniP77Ik"><button type="button" class="vplay" id="vplay" aria-label="Play the welcome video"><img src="https://i.ytimg.com/vi/U4jGniP77Ik/oardefault.jpg" onerror="this.onerror=function(){this.style.display='none'};this.src='https://i.ytimg.com/vi/U4jGniP77Ik/hqdefault.jpg'" alt="" loading="lazy"><span class="vbadge">Welcome to IbraCheck</span><span class="vbtn">&#9654;</span><span class="vhint">Tap to watch with sound</span></button></div></div>
+  <div class="hero-video vdesk reveal d2"><div class="vframe" id="vframe" data-id="U4jGniP77Ik"><button type="button" class="vplay" id="vplay" aria-label="Play the welcome video"><img src="https://i.ytimg.com/vi/U4jGniP77Ik/oardefault.jpg" onerror="this.onerror=function(){this.style.display='none'};this.src='https://i.ytimg.com/vi/U4jGniP77Ik/hqdefault.jpg'" alt="" loading="lazy"><span class="vbadge">Welcome to IbraCheck</span><span class="vbtn">&#9654;</span><span class="vhint">Tap to watch with sound</span></button></div></div>
 </div></section>
 
 <section class="section" id="features"><div class="container">
@@ -3532,7 +3542,7 @@ window.IBRA_CONFIG = {
 };
 
 /* ===== Site numbers ===== */
-window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
+window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1452, questions: 10254 };
 
 /* ===== Backend (Supabase) and helpers ===== */
 /* IbraCheck backend adapter: Supabase when configured, otherwise a browser only DEMO mode. */
@@ -4324,9 +4334,9 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
   }
 
   /* ---------- Welcome video (YouTube, loads only when tapped) ---------- */
-  const vf = $('#vframe');
-  if (vf) {
-    const vp = $('#vplay');
+  document.querySelectorAll('.vframe').forEach((vf) => {
+    const vp = vf.querySelector('.vplay');
+    if (!vp) return;
     vp.addEventListener('click', () => {
       const id = vf.dataset.id;
       vf.innerHTML =
@@ -4336,7 +4346,7 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
         id +
         '" title="Welcome to IbraCheck" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     });
-  }
+  });
 
   /* ---------- Hero 3D rotating shape (pure canvas) ---------- */
   const hc = $('#heroCanvas');

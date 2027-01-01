@@ -3398,11 +3398,20 @@ button.act {
   }
 }
 @media (max-width: 900px) {
-  .hero-video {
-    order: -1;
+  .vdesk {
+    display: none;
   }
   .vframe {
     width: min(78vw, 270px);
+  }
+}
+.vmob {
+  display: none;
+  margin-top: 30px;
+}
+@media (max-width: 900px) {
+  .vmob {
+    display: flex;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3579,7 +3588,7 @@ window.IBRA_CONFIG = {
 };
 
 /* ===== Site numbers ===== */
-window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
+window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1452, questions: 10254 };
 
 /* ===== Backend (Supabase) and helpers ===== */
 /* IbraCheck backend adapter: Supabase when configured, otherwise a browser only DEMO mode. */
@@ -4371,9 +4380,9 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
   }
 
   /* ---------- Welcome video (YouTube, loads only when tapped) ---------- */
-  const vf = $('#vframe');
-  if (vf) {
-    const vp = $('#vplay');
+  document.querySelectorAll('.vframe').forEach((vf) => {
+    const vp = vf.querySelector('.vplay');
+    if (!vp) return;
     vp.addEventListener('click', () => {
       const id = vf.dataset.id;
       vf.innerHTML =
@@ -4383,7 +4392,7 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1440, questions: 9204 };
         id +
         '" title="Welcome to IbraCheck" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     });
-  }
+  });
 
   /* ---------- Hero 3D rotating shape (pure canvas) ---------- */
   const hc = $('#heroCanvas');
