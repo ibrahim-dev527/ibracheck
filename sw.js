@@ -1,5 +1,5 @@
 /* IbraCheck service worker: makes the site installable and fast. Safe: it never touches Supabase or other sites. */
-const V = 'ibracheck-v5';
+const V = 'ibracheck-v6';
 const SHELL = ['index.html', 'about.html', 'contact.html', 'resources.html', 'auth.html', 'images/logo-192.png', 'images/logo-96.png', 'images/favicon-32.png', 'images/ibrahim.jpeg', 'site.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL).catch(() => { })).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

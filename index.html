@@ -4791,12 +4791,12 @@ window.IBRA_STATS = { faculties: 5, levels: 4, modules: 1452, questions: 10254 }
   function whenReady(fn) {
     const t = setInterval(() => {
       const l = document.getElementById('pageLoader');
-      if (!l || l.classList.contains('hidden')) {
+      if ((!l || l.classList.contains('hidden')) && !window.IBRA_LAUNCH_OPEN) {
         clearInterval(t);
         setTimeout(fn, 500);
       }
     }, 300);
-    setTimeout(() => clearInterval(t), 15000);
+    setTimeout(() => clearInterval(t), 180000);
   }
   IBRA.ready.then(() => {
     const force = new URLSearchParams(location.search).get('tour') === '1';
@@ -5552,5 +5552,152 @@ fetch('data/catalog.json')
   });
 })();
 
+</script>
+<style>
+/* ---------- launch popup ---------- */
+.launch-pop{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;overflow-y:auto;background:rgba(2,8,22,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;animation:lpFade .35s ease forwards}
+.launch-pop.out{animation:lpOut .3s ease forwards}
+@keyframes lpFade{to{opacity:1}}
+@keyframes lpOut{to{opacity:0}}
+.lp-card{position:relative;width:min(440px,100%);margin:auto;padding:0 22px 24px;border-radius:26px;text-align:center;color:#eaf1ff;background:linear-gradient(160deg,#0b1a3d 0%,#07112b 55%,#050b1e 100%);border:1px solid rgba(80,140,255,.35);box-shadow:0 30px 90px rgba(20,90,255,.45),0 0 0 1px rgba(39,211,255,.12) inset;transform:scale(.3) translateY(60px);opacity:0;animation:lpZoom .9s cubic-bezier(.2,1.5,.35,1) .05s forwards}
+@keyframes lpZoom{60%{opacity:1}100%{transform:none;opacity:1}}
+.lp-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:3;transition:transform .2s,background .2s}
+.lp-x:hover{background:rgba(255,93,143,.6);transform:rotate(90deg) scale(1.08)}
+.lp-photo{position:relative;width:132px;height:132px;margin:-46px auto 14px;animation:lpJump 1.5s ease-in-out 1s infinite}
+.lp-photo::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(#2b7bff,#27d3ff,#ff5d8f,#ffb347,#1fd18b,#a66bff,#2b7bff);animation:lpSpin 3s linear infinite;filter:blur(.3px)}
+.lp-photo::after{content:"";position:absolute;inset:-7px;border-radius:50%;box-shadow:0 0 0 0 rgba(39,211,255,.6);animation:lpPulse 1.8s ease-out infinite}
+.lp-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;border:4px solid #07112b;display:block;animation:lpPop .9s cubic-bezier(.2,1.6,.4,1) .25s backwards}
+@keyframes lpSpin{to{transform:rotate(360deg)}}
+@keyframes lpPulse{to{box-shadow:0 0 0 26px rgba(39,211,255,0)}}
+@keyframes lpJump{0%,100%{transform:translateY(0)}18%{transform:translateY(-16px) scale(1.04)}36%{transform:translateY(0) scale(.98)}50%{transform:translateY(-6px)}64%,100%{transform:translateY(0)}}
+@keyframes lpPop{from{transform:scale(0) rotate(-200deg)}to{transform:none}}
+.lp-badge{display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(90deg,#ff5d8f,#ffb347);color:#1a0b12;animation:lpUp .6s ease .55s backwards,lpWob 2.4s ease-in-out 1.6s infinite}
+@keyframes lpWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) scale(1.05)}75%{transform:rotate(3deg) scale(1.05)}}
+.lp-card h2{margin:14px 0 8px;font-size:clamp(25px,6.6vw,31px);line-height:1.15;font-weight:900;background:linear-gradient(90deg,#fff,#27d3ff,#fff,#7fb0ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lpUp .6s ease .7s backwards,lpShine 3.5s linear 1.3s infinite}
+@keyframes lpShine{to{background-position:-250% 0}}
+.lp-card p{margin:0 0 10px;font-size:15.5px;line-height:1.6;color:#cfdcf7;animation:lpUp .6s ease backwards}
+.lp-card p:nth-of-type(1){animation-delay:.85s}
+.lp-card p:nth-of-type(2){animation-delay:1s}
+.lp-card p:nth-of-type(3){animation-delay:1.15s}
+.lp-card p b{color:#fff}
+@keyframes lpUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.lp-go{margin-top:8px;width:100%;border:0;border-radius:14px;padding:14px 18px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(90deg,#2b7bff,#27d3ff);box-shadow:0 10px 30px rgba(43,123,255,.5);animation:lpUp .6s ease 1.3s backwards,lpBtn 1.6s ease-in-out 2s infinite}
+.lp-go:hover{filter:brightness(1.1)}
+@keyframes lpBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.lp-sign{display:block;margin-top:14px;font-size:12.5px;color:#8fa6d6;animation:lpUp .6s ease 1.45s backwards}
+.lp-conf{position:fixed;inset:0;width:100%;height:100%;z-index:9001;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.lp-card,.lp-photo,.lp-photo::before,.lp-photo::after,.lp-photo img,.lp-badge,.lp-card h2,.lp-card p,.lp-go,.lp-sign{animation:none!important;opacity:1;transform:none}.launch-pop{animation:none;opacity:1}}
+</style>
+<script>
+/* ---------- launch popup: message from Ibrahim, with 5 seconds of confetti mixed with his photo ---------- */
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var skip = qs.has('m') || qs.get('tour') === '1';
+  var seen = false;
+  try { seen = !!sessionStorage.getItem('ibraLaunch'); } catch (e) {}
+  if (skip || seen) return;
+  window.IBRA_LAUNCH_OPEN = true;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var shown = false;
+  function finish() { window.IBRA_LAUNCH_OPEN = false; }
+
+  function confetti(cv, img) {
+    var ctx = cv.getContext('2d'), W, H, dpr = Math.min(devicePixelRatio || 1, 2);
+    function size() { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+    size(); addEventListener('resize', size);
+    var cols = ['#2b7bff', '#27d3ff', '#ff5d8f', '#ffb347', '#1fd18b', '#a66bff', '#ffffff'];
+    var face = document.createElement('canvas'), S = 64; face.width = face.height = S;
+    var fc = face.getContext('2d');
+    fc.beginPath(); fc.arc(S / 2, S / 2, S / 2 - 3, 0, 7); fc.closePath(); fc.save(); fc.clip();
+    var r = Math.max(S / img.naturalWidth, S / img.naturalHeight);
+    fc.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight * 0 + img.naturalHeight, (S - img.naturalWidth * r) / 2, 0, img.naturalWidth * r, img.naturalHeight * r);
+    fc.restore(); fc.lineWidth = 4; fc.strokeStyle = '#fff'; fc.beginPath(); fc.arc(S / 2, S / 2, S / 2 - 2, 0, 7); fc.stroke();
+    var P = [], T0 = performance.now(), DUR = 5000, stop = false;
+    function spawn(x, y, vx, vy, photo) {
+      P.push({ x: x, y: y, vx: vx, vy: vy, g: .16 + Math.random() * .08, w: (6 + Math.random() * 7) * dpr, h: (9 + Math.random() * 8) * dpr,
+        rot: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.random() * cols.length | 0], photo: photo,
+        ps: (34 + Math.random() * 30) * dpr, tw: Math.random() * 6 });
+    }
+    function burst(fromLeft) {
+      for (var i = 0; i < 46; i++) {
+        var a = (fromLeft ? -0.25 : -0.75) * Math.PI + (Math.random() - .5) * .9, sp = (11 + Math.random() * 11) * dpr;
+        spawn(fromLeft ? 0 : W, H * .72, Math.cos(a) * sp * (fromLeft ? 1 : 1), Math.sin(a) * sp, i % 9 === 0);
+      }
+    }
+    burst(true); burst(false);
+    var last = 0;
+    (function frame(t) {
+      var e = t - T0;
+      if (stop || e > DUR) { ctx.clearRect(0, 0, W, H); cv.remove(); removeEventListener('resize', size); return; }
+      if (e < 3600 && e - last > 260) { last = e; for (var k = 0; k < 7; k++) spawn(Math.random() * W, -20 * dpr, (Math.random() - .5) * 3 * dpr, (2 + Math.random() * 3) * dpr, k % 5 === 0); }
+      if (e > 800 && e < 1000 && !P.burst2) { P.burst2 = 1; burst(true); burst(false); }
+      ctx.clearRect(0, 0, W, H);
+      var fade = e > 4200 ? 1 - (e - 4200) / 800 : 1;
+      ctx.globalAlpha = Math.max(fade, 0);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i];
+        p.vy += p.g * dpr * .6; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.tw += .12;
+        ctx.save(); ctx.translate(p.x, p.y);
+        if (p.photo) { ctx.rotate(Math.sin(p.tw) * .4); ctx.drawImage(face, -p.ps / 2, -p.ps / 2, p.ps, p.ps); }
+        else { ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.cos(p.tw))); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+        ctx.restore();
+      }
+      requestAnimationFrame(frame);
+    })(T0);
+    return function () { stop = true; };
+  }
+
+  function open() {
+    if (shown) return; shown = true;
+    try { sessionStorage.setItem('ibraLaunch', '1'); } catch (e) {}
+    var w = document.createElement('div');
+    w.className = 'launch-pop'; w.id = 'launchPop';
+    w.innerHTML = '<div class="lp-card" role="dialog" aria-modal="true" aria-label="A message from Ibrahim Mohammed Lotsu">' +
+      '<button type="button" class="lp-x" aria-label="Close">&times;</button>' +
+      '<div class="lp-photo"><img src="images/ibrahim.jpeg" alt="Ibrahim Mohammed Lotsu"></div>' +
+      '<span class="lp-badge">🚀 Officially launched</span>' +
+      '<h2>IbraCheck is LIVE! 🎉</h2>' +
+      '<p>Hello ATU family, I am <b>Ibrahim Mohammed Lotsu</b>, and I am proud to tell you that <b>IbraCheck has been duly launched</b> and it is completely free for every ATU student.</p>' +
+      '<p>Pick your faculty, practise with 10, 20 or 30 questions, read the explanations, and beat your last score every time. Revision just became fun. 💪</p>' +
+      '<p>Tell your classmates, share your favourite course link, and let us ace this semester together! 🏆</p>' +
+      '<button type="button" class="lp-go">Start practising 🚀</button>' +
+      '<small class="lp-sign">With love from Ibrahim Mohammed Lotsu 💙 · Powered by Ibratechh</small></div>';
+    document.body.appendChild(w);
+    document.body.style.overflow = 'hidden';
+    var stopConf = null;
+    var close = function (goQuiz) {
+      if (w.classList.contains('out')) return;
+      w.classList.add('out');
+      if (stopConf) stopConf();
+      document.querySelectorAll('.lp-conf').forEach(function (c) { c.remove(); });
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+      setTimeout(function () { w.remove(); finish(); if (goQuiz === true) { var q = document.getElementById('quiz-section'); if (q) q.scrollIntoView({ behavior: 'smooth' }); } }, 300);
+    };
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    w.querySelector('.lp-x').onclick = function () { close(); };
+    w.querySelector('.lp-go').onclick = function () { close(true); };
+    w.addEventListener('click', function (e) { if (e.target === w) close(); });
+    if (!reduced) {
+      var img = new Image();
+      img.onload = function () {
+        if (w.classList.contains('out')) return;
+        var cv = document.createElement('canvas'); cv.className = 'lp-conf'; cv.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(cv);
+        stopConf = confetti(cv, img);
+      };
+      img.src = 'images/ibrahim.jpeg';
+    }
+  }
+
+  /* wait until the loading screen has gone, then pop up */
+  var tries = 0, iv = setInterval(function () {
+    tries++;
+    var l = document.getElementById('pageLoader');
+    if (!l || l.classList.contains('hidden')) { clearInterval(iv); setTimeout(open, 350); }
+    else if (tries > 100) { clearInterval(iv); open(); }
+  }, 150);
+})();
 </script>
 </body></html>
